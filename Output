@@ -1,0 +1,32 @@
+Enter total parking slots: 3
+
+1. Park Vehicle
+2. Remove Vehicle
+3. View Parking Status
+4. Exit
+Enter choice: 1
+Enter Vehicle Number: MH12AB1234
+Enter Vehicle Type (Car/Bike/Truck): Car
+✅ Vehicle parked successfully at slot 1
+
+Enter choice: 1
+Enter Vehicle Number: MH14XY8888
+Enter Vehicle Type (Car/Bike/Truck): Bike
+✅ Vehicle parked successfully at slot 2
+
+Enter choice: 3
+=== Parking Lot Status ===
+Slot 1 → Car (MH12AB1234)
+Slot 2 → Bike (MH14XY8888)
+Available Slots: 1/3
+==========================
+
+Enter choice: 2
+Enter Vehicle Number to Remove: MH12AB1234
+🚗 Vehicle MH12AB1234 removed from slot 1
+
+Enter choice: 3
+=== Parking Lot Status ===
+Slot 2 → Bike (MH14XY8888)
+Available Slots: 2/3
+==========================
