@@ -1,0 +1,125 @@
+import java.util.*;
+
+class Vehicle {
+    private String vehicleNumber;
+    private String vehicleType; // Car, Bike, Truck
+    private int slotNumber;
+
+    public Vehicle(String vehicleNumber, String vehicleType, int slotNumber) {
+        this.vehicleNumber = vehicleNumber;
+        this.vehicleType = vehicleType;
+        this.slotNumber = slotNumber;
+    }
+
+    public String getVehicleNumber() {
+        return vehicleNumber;
+    }
+
+    public String getVehicleType() {
+        return vehicleType;
+    }
+
+    public int getSlotNumber() {
+        return slotNumber;
+    }
+
+    @Override
+    public String toString() {
+        return "Slot " + slotNumber + " → " + vehicleType + " (" + vehicleNumber + ")";
+    }
+}
+
+class ParkingLot {
+    private int capacity;
+    private Map<Integer, Vehicle> slots = new HashMap<>();
+    private Queue<Integer> availableSlots = new LinkedList<>();
+
+    public ParkingLot(int capacity) {
+        this.capacity = capacity;
+        for (int i = 1; i <= capacity; i++) {
+            availableSlots.offer(i);
+        }
+    }
+
+    public void parkVehicle(String number, String type) {
+        if (availableSlots.isEmpty()) {
+            System.out.println("❌ Parking Lot Full! No slots available.");
+            return;
+        }
+        int slot = availableSlots.poll();
+        Vehicle vehicle = new Vehicle(number, type, slot);
+        slots.put(slot, vehicle);
+        System.out.println("✅ Vehicle parked successfully at slot " + slot);
+    }
+
+    public void removeVehicle(String number) {
+        boolean found = false;
+        for (Map.Entry<Integer, Vehicle> entry : slots.entrySet()) {
+            if (entry.getValue().getVehicleNumber().equals(number)) {
+                found = true;
+                int slot = entry.getKey();
+                slots.remove(slot);
+                availableSlots.offer(slot);
+                System.out.println("🚗 Vehicle " + number + " removed from slot " + slot);
+                break;
+            }
+        }
+        if (!found) System.out.println("❌ Vehicle not found!");
+    }
+
+    public void displayStatus() {
+        System.out.println("\n=== Parking Lot Status ===");
+        if (slots.isEmpty()) {
+            System.out.println("🅿️  All slots are empty!");
+        } else {
+            for (Vehicle v : slots.values()) {
+                System.out.println(v);
+            }
+        }
+        System.out.println("Available Slots: " + availableSlots.size() + "/" + capacity);
+        System.out.println("==========================\n");
+    }
+}
+
+public class ParkingSimulation {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter total parking slots: ");
+        int totalSlots = sc.nextInt();
+        ParkingLot lot = new ParkingLot(totalSlots);
+
+        while (true) {
+            System.out.println("\n1. Park Vehicle");
+            System.out.println("2. Remove Vehicle");
+            System.out.println("3. View Parking Status");
+            System.out.println("4. Exit");
+            System.out.print("Enter choice: ");
+            int choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter Vehicle Number: ");
+                    String num = sc.nextLine();
+                    System.out.print("Enter Vehicle Type (Car/Bike/Truck): ");
+                    String type = sc.nextLine();
+                    lot.parkVehicle(num, type);
+                    break;
+                case 2:
+                    System.out.print("Enter Vehicle Number to Remove: ");
+                    String number = sc.nextLine();
+                    lot.removeVehicle(number);
+                    break;
+                case 3:
+                    lot.displayStatus();
+                    break;
+                case 4:
+                    System.out.println("Thank you! Exiting...");
+                    sc.close();
+                    return;
+                default:
+                    System.out.println("Invalid choice!");
+            }
+        }
+    }
+}
